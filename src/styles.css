@@ -1,0 +1,578 @@
+
+/* ========================================
+   1. VARIABLES DE DISEÑO
+======================================== */
+
+:root {
+  --bg: #fff9e9;
+  --surface: #fff;
+  --ink: #181818;
+  --muted: #52616a;
+  --orange: #ff9944;
+  --teal: #75dfd0;
+  --yellow: #f9d65c;
+  --green: #b8e879;
+  --pink: #ff8c9e;
+  --purple: #c5a5ff;
+  --dark-teal: #087c75;
+  --light-teal: #e6f5f2;
+  --orange-hover: #ffad6b;
+  --teal-hover: #70d4cb;
+
+  --line: var(--ink);
+  --radius: 0.5rem;
+  --shadow: 4px 4px 0 var(--ink);
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+
+/* ========================================
+   2. RESET Y ESTILOS GENERALES
+======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+h1 {
+  font-size: clamp(2rem, 7vw, 4rem);
+  font-weight: 950;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--dark-teal);
+  outline-offset: 4px;
+}
+
+
+/* ========================================
+   3. HEADER Y NAVEGACIÓN
+======================================== */
+
+header {
+  background: var(--yellow);
+  border-bottom: 3px solid var(--ink);
+}
+
+nav {
+  max-width: 75rem;
+  margin: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+nav > a {
+  font-size: 1.5rem;
+  font-weight: 950;
+  letter-spacing: -0.06em;
+}
+
+nav > a::after {
+  content: " ✳";
+  color: var(--dark-teal);
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav li a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+  border: 2px solid transparent;
+  border-radius: 0.25rem;
+}
+
+nav li a:hover,
+nav a[aria-current="page"] {
+  background: var(--surface);
+  border-color: var(--ink);
+}
+
+
+/* ========================================
+   4. CONTENEDOR PRINCIPAL
+======================================== */
+
+#app {
+  flex: 1;
+  width: 100%;
+  max-width: 75rem;
+  margin-inline: auto;
+  padding: 2.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+#app > p {
+  color: var(--muted);
+  font-size: 1.125rem;
+  max-width: 42rem;
+}
+
+
+/* ========================================
+   5. BOTONES
+======================================== */
+
+#app > a,
+.button,
+.send-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.35rem;
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 850;
+  box-shadow: var(--shadow);
+  transition: background 0.2s, transform 0.2s;
+}
+
+#app > a:hover,
+.button:hover,
+.send-button:hover {
+  background: var(--orange-hover);
+  transform: translateY(-2px);
+}
+
+#app > a:active,
+.button:active,
+.send-button:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* ========================================
+   6. VISTA HOME
+======================================== */
+
+#app:has(> a[href="/characters"]) {
+  justify-content: center;
+  align-items: flex-start;
+}
+
+#app:has(> a[href="/characters"]) > h1 {
+  max-width: 15ch;
+}
+
+#app:has(> a[href="/characters"]) > h1::before {
+  content: "✳";
+  display: block;
+  color: var(--dark-teal);
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+
+/* ========================================
+   7. GALERÍA DE PERSONAJES
+======================================== */
+
+.characters-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.character-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1rem;
+  background: var(--surface);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.character-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--light-teal);
+  border-radius: 0.85rem;
+}
+
+.character-card h2 {
+  font-size: 1.4rem;
+  overflow-wrap: anywhere;
+}
+
+.character-card p {
+  color: var(--ink);
+}
+
+.character-card .button {
+  margin-top: auto;
+  background: var(--surface);
+}
+
+.character-art {
+  display: grid;
+  place-items: center;
+  min-height: 8rem;
+  background: #ffffff80;
+  border: 2px solid var(--ink);
+  font-size: 3rem;
+  font-weight: 950;
+}
+
+
+/* Colores individuales de los personajes */
+
+.character-card[data-character="phineas"] {
+  background: var(--orange);
+}
+
+.character-card[data-character="ferb"] {
+  background: var(--green);
+}
+
+.character-card[data-character="candace"] {
+  background: var(--pink);
+}
+
+.character-card[data-character="doofenshmirtz"] {
+  background: var(--purple);
+}
+
+
+/* ========================================
+   8. INTERFAZ DEL CHAT
+======================================== */
+
+.chat {
+  width: 100%;
+  max-width: 52rem;
+  min-height: 24rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+
+/* Encabezado del chat */
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--teal);
+  border-bottom: 2px solid var(--line);
+}
+
+.avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--teal);
+  flex-shrink: 0;
+}
+
+
+/* Contenedor de mensajes */
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  height: clamp(14rem, 48dvh, 32rem);
+  overflow-y: auto;
+}
+
+
+/* Mensajes */
+
+.message {
+  max-width: 85%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.message--user {
+  align-self: flex-end;
+  background: var(--orange);
+  border-bottom-right-radius: 0.25rem;
+}
+
+.message--character {
+  align-self: flex-start;
+  background: var(--purple);
+  border-bottom-left-radius: 0.25rem;
+}
+
+.timestamp {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+
+
+/* Formulario del chat */
+
+.chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: 2px solid var(--line);
+}
+
+.chat-form input,
+.chat-form textarea {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem;
+  border: 2px solid var(--line);
+  border-radius: 0.35rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.chat-form textarea {
+  resize: vertical;
+  max-height: 9rem;
+}
+
+.send-button {
+  align-self: flex-end;
+  background: var(--teal);
+}
+
+.send-button:hover {
+  background: var(--teal-hover);
+}
+
+
+/* Indicador de escritura */
+
+.typing {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.3rem;
+  padding: 0.85rem;
+  background: var(--purple);
+  border-radius: 1rem;
+}
+
+.typing span {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--dark-teal);
+  animation: bounce 1.2s infinite ease-in-out;
+}
+
+.typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+
+  30% {
+    transform: translateY(-5px);
+  }
+}
+
+
+/* Mensajes de error */
+
+.error-message {
+  padding: 0.75rem 1rem;
+  color: #922c2c;
+  background: #fff0ee;
+  border: 1px solid #efb5ae;
+  border-radius: 0.75rem;
+}
+
+
+/* ========================================
+   9. VISTA ABOUT
+======================================== */
+
+.about {
+  max-width: 46rem;
+  display: grid;
+  gap: 1rem;
+}
+
+
+/* ========================================
+   10. FOOTER
+======================================== */
+
+footer {
+  padding: 1.25rem 1rem;
+  background: var(--yellow);
+  border-top: 2px solid var(--line);
+  color: var(--ink);
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+
+/* ========================================
+   11. RESPONSIVE - TABLET
+======================================== */
+
+@media (min-width: 768px) {
+  nav {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+  }
+
+  #app {
+    padding: 3.5rem 2rem;
+  }
+
+  .characters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chat-messages,
+  .chat-form,
+  .chat-header {
+    padding: 1.25rem;
+  }
+
+  .message {
+    max-width: 75%;
+  }
+}
+
+
+/* ========================================
+   12. RESPONSIVE - DESKTOP
+======================================== */
+
+@media (min-width: 1024px) {
+  #app {
+    padding: 4rem 3rem;
+  }
+
+  .characters-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .message {
+    max-width: 70%;
+  }
+}
+
+
+/* ========================================
+   13. ACCESIBILIDAD
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
