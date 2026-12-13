@@ -1,3 +1,5 @@
+import { inicializarChat } from "./chat.js";
+
 const app = document.getElementById("app");
 
 function renderizarInicio() {
@@ -9,10 +11,30 @@ function renderizarInicio() {
 }
 
 const personajes = [
-  { id: "phineas", nombre: "Phineas Flynn", descripcion: "El inventor optimista.", inicial: "P" },
-  { id: "ferb", nombre: "Ferb Fletcher", descripcion: "Pocas palabras, grandes ideas.", inicial: "F" },
-  { id: "candace", nombre: "Candace Flynn", descripcion: "Siempre lista para atrapar a sus hermanos.", inicial: "C" },
-  { id: "doofenshmirtz", nombre: "Dr. Doofenshmirtz", descripcion: "El genio del mal y sus inadores.", inicial: "D" }
+  {
+    id: "phineas",
+    nombre: "Phineas Flynn",
+    descripcion: "El inventor optimista.",
+    inicial: "P"
+  },
+  {
+    id: "ferb",
+    nombre: "Ferb Fletcher",
+    descripcion: "Pocas palabras, grandes ideas.",
+    inicial: "F"
+  },
+  {
+    id: "candace",
+    nombre: "Candace Flynn",
+    descripcion: "Siempre lista para atrapar a sus hermanos.",
+    inicial: "C"
+  },
+  {
+    id: "doofenshmirtz",
+    nombre: "Dr. Doofenshmirtz",
+    descripcion: "El genio del mal y sus inadores.",
+    inicial: "D"
+  }
 ];
 
 let personajeSeleccionado = null;
@@ -20,13 +42,20 @@ let personajeSeleccionado = null;
 function renderizarPersonajes() {
   app.innerHTML = `
     <h1>Elegí tu personaje</h1>
+
     <div class="characters-grid">
       ${personajes.map(personaje => `
         <article class="character-card" data-character="${personaje.id}">
-          <div class="character-art" aria-hidden="true">${personaje.inicial}</div>
+          <div class="character-art" aria-hidden="true">
+            ${personaje.inicial}
+          </div>
+
           <h2>${personaje.nombre}</h2>
           <p>${personaje.descripcion}</p>
-          <a class="button" href="/chat" data-select-character="${personaje.id}">Chatear ↗</a>
+
+          <a class="button" href="/chat" data-select-character="${personaje.id}">
+            Chatear ↗
+          </a>
         </article>
       `).join("")}
     </div>
@@ -34,10 +63,66 @@ function renderizarPersonajes() {
 }
 
 function renderizarChat() {
+  if (!personajeSeleccionado) {
+    app.innerHTML = `
+      <h1>Elegí un personaje</h1>
+      <p>Seleccioná un personaje para comenzar.</p>
+      <a class="button" href="/characters">
+        Ver personajes
+      </a>
+    `;
+    return;
+  }
+
   app.innerHTML = `
-    <h1>${personajeSeleccionado ? `Chat con ${personajeSeleccionado.nombre}` : "Chat"}</h1>
-    <a href="/characters">Elegir personaje</a>
+    <section class="chat">
+
+      <header class="chat-header">
+        <div class="avatar">
+          ${personajeSeleccionado.inicial}
+        </div>
+
+        <div>
+          <h2>${personajeSeleccionado.nombre}</h2>
+          <p>${personajeSeleccionado.descripcion}</p>
+        </div>
+      </header>
+
+      <div
+        class="chat-messages"
+        id="chat-messages"
+        role="log"
+        aria-live="polite">
+      </div>
+
+      <p
+        class="chat-error"
+        id="chat-error"
+        role="alert"
+        hidden>
+      </p>
+
+      <form class="chat-form" id="chat-form">
+        <input
+          type="text"
+          id="message-input"
+          placeholder="Escribí un mensaje..."
+          aria-label="Mensaje"
+          autocomplete="off"
+          required
+        />
+
+        <button type="submit" class="send-button">
+          Enviar
+        </button>
+      </form>
+
+    </section>
+
+    <a href="/characters">Cambiar personaje</a>
   `;
+
+  inicializarChat(personajeSeleccionado.id);
 }
 
 function renderizarAcercaDe() {
@@ -45,9 +130,6 @@ function renderizarAcercaDe() {
     <h1>Acerca de Danville Chat</h1>
   `;
 }
-
-
-
 
 const rutas = {
   "/": renderizarInicio,
@@ -81,11 +163,14 @@ document.addEventListener("click", (event) => {
   event.preventDefault();
 
   if (enlace.dataset.selectCharacter) {
-    personajeSeleccionado = personajes.find(personaje => personaje.id === enlace.dataset.selectCharacter);
+    personajeSeleccionado = personajes.find(
+      personaje => personaje.id === enlace.dataset.selectCharacter
+    );
   }
 
   navegar(ruta);
 });
 
 window.addEventListener("popstate", renderizarRuta);
+
 renderizarRuta();

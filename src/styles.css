@@ -576,3 +576,19 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+
+.chat-error {
+  background-color: #ffe1e1;
+  color: #a61b1b;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  margin: 0.75rem;
+  font-size: 0.875rem;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.chat-error[hidden] {
+  display: none;
+}
