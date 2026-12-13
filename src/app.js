@@ -1,12 +1,41 @@
 import { inicializarChat } from "./chat.js";
 
+const imagenHero = new URL("./assets/hero.png", import.meta.url).href;
+const imagenAbout = new URL("./assets/about.png", import.meta.url).href;
+
 const app = document.getElementById("app");
 
 function renderizarInicio() {
   app.innerHTML = `
-    <h1>¡Bienvenido a Danville Chat!</h1>
-    <p>¡Ya sé qué vamos a hacer hoy!</p>
-    <a href="/characters">Comenzar a chatear</a>
+    <section class="hero">
+
+      <div class="hero-content">
+        <span class="hero-symbol" aria-hidden="true">✳</span>
+
+        <h1>¡Bienvenido a Danville Chat!</h1>
+
+        <h2>¡Ya sé qué vamos a hacer hoy!</h2>
+
+        <p>
+          Explorá el universo de Phineas y Ferb y conversá
+          con tus personajes favoritos mediante inteligencia artificial.
+        </p>
+
+        <a class="button" href="/characters">
+          Comenzar a chatear
+        </a>
+      </div>
+
+      <div class="hero-image">
+        <div class="hero-image">
+  <img
+    src="./assets/hero.png"
+    alt="Phineas y Ferb"
+  >
+</div>
+      </div>
+
+    </section>
   `;
 }
 
@@ -15,25 +44,29 @@ const personajes = [
     id: "phineas",
     nombre: "Phineas Flynn",
     descripcion: "El inventor optimista.",
-    inicial: "P"
+    inicial: "P",
+    imagen: new URL("./assets/phineas.jpeg", import.meta.url).href
   },
   {
     id: "ferb",
     nombre: "Ferb Fletcher",
     descripcion: "Pocas palabras, grandes ideas.",
-    inicial: "F"
+    inicial: "F",
+    imagen: new URL("./assets/ferb.jpeg", import.meta.url).href
   },
   {
     id: "candace",
     nombre: "Candace Flynn",
     descripcion: "Siempre lista para atrapar a sus hermanos.",
-    inicial: "C"
+    inicial: "C",
+    imagen: new URL("./assets/candace.jpeg", import.meta.url).href
   },
   {
     id: "doofenshmirtz",
     nombre: "Dr. Doofenshmirtz",
     descripcion: "El genio del mal y sus inadores.",
-    inicial: "D"
+    inicial: "D",
+    imagen: new URL("./assets/dr.jpeg", import.meta.url).href
   }
 ];
 
@@ -46,9 +79,12 @@ function renderizarPersonajes() {
     <div class="characters-grid">
       ${personajes.map(personaje => `
         <article class="character-card" data-character="${personaje.id}">
-          <div class="character-art" aria-hidden="true">
-            ${personaje.inicial}
-          </div>
+          <div class="character-art">
+  <img
+    src="${personaje.imagen}"
+    alt="${personaje.nombre}"
+  />
+</div>
 
           <h2>${personaje.nombre}</h2>
           <p>${personaje.descripcion}</p>
@@ -75,12 +111,15 @@ function renderizarChat() {
   }
 
   app.innerHTML = `
-    <section class="chat">
+    <div class="chat-container">
+  <section class="chat">
 
       <header class="chat-header">
-        <div class="avatar">
-          ${personajeSeleccionado.inicial}
-        </div>
+        <img
+  class="avatar"
+  src="${personajeSeleccionado.imagen}"
+  alt="${personajeSeleccionado.nombre}"
+/>
 
         <div>
           <h2>${personajeSeleccionado.nombre}</h2>
@@ -117,9 +156,12 @@ function renderizarChat() {
         </button>
       </form>
 
-    </section>
+      </section>
 
-    <a href="/characters">Cambiar personaje</a>
+  <a class="button change-character" href="/characters">
+  Cambiar personaje
+</a>
+</div>
   `;
 
   inicializarChat(personajeSeleccionado.id);
@@ -127,7 +169,67 @@ function renderizarChat() {
 
 function renderizarAcercaDe() {
   app.innerHTML = `
-    <h1>Acerca de Danville Chat</h1>
+    <section class="about">
+
+      <h1>Acerca de Danville Chat</h1>
+
+      <div class="about-grid">
+
+        <div class="about-content">
+
+          <h2>Sobre Danville Chat</h2>
+
+          <p>
+            Danville Chat es una aplicación web interactiva
+            inspirada en el universo de Phineas y Ferb.
+          </p>
+
+          <h2>Los personajes</h2>
+
+          <p>
+            Conversá con Phineas, Ferb, Candace y el
+            Dr. Doofenshmirtz. Cada personaje cuenta con
+            una personalidad única.
+          </p>
+
+          <h2>Sobre el proyecto</h2>
+
+          <p>
+            Aplicación desarrollada como proyecto académico
+            del Módulo 3 de Henry.
+          </p>
+
+          <p>
+            Proyecto educativo no oficial, sin afiliación
+            con Disney. Las conversaciones son simulaciones
+            generadas mediante inteligencia artificial.
+          </p>
+
+        </div>
+
+        <div class="about-content">
+
+          <h2>Tecnologías utilizadas</h2>
+
+          <ul>
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+            <li>History API</li>
+            <li>Fetch API</li>
+            <li>Google Gemini AI</li>
+            <li>Vercel Serverless Functions</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+      <div class="about-image">
+  <img src="${imagenAbout}" alt="Personajes de Phineas y Ferb">
+</div>
+
+    </section>
   `;
 }
 
