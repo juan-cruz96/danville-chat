@@ -1,3 +1,9 @@
+import {
+  formatearMensajes,
+  extraerRespuesta
+} from "../src/utils.js";
+
+
 const systemPrompts = {
   phineas: `
     Interpretas a Phineas Flynn, de Phineas y Ferb.
@@ -94,12 +100,7 @@ export default async function handler(req, res) {
           ]
         },
 
-        contents: mensajes.map(mensaje => ({
-          role: mensaje.role,
-          parts: [
-            { text: mensaje.content }
-          ]
-        })),
+        contents: formatearMensajes(mensajes),
 
         generationConfig: {
           temperature: 0.8,
@@ -120,10 +121,7 @@ export default async function handler(req, res) {
 
     const data = await respuesta.json();
 
-    const texto = data.candidates?.[0]?.content?.parts
-      ?.map(part => part.text || "")
-      .join("")
-      .trim();
+    const texto = extraerRespuesta(data);
 
     if (!texto) {
       return res.status(502).json({

@@ -1,3 +1,5 @@
+import { validarMensaje } from "./utils.js";
+
 const conversaciones = {};
 
 export function obtenerHistorial(personajeId) {
@@ -13,7 +15,7 @@ export function agregarMensaje(personajeId, role, content) {
 
   historial.push({
     role,
-    content
+    content,
   });
 }
 
@@ -42,6 +44,31 @@ export function renderizarMensajes(personajeId) {
   contenedor.scrollTop = contenedor.scrollHeight;
 }
 
+function mostrarIndicadorEscritura() {
+  const contenedor = document.getElementById("chat-messages");
+
+  const indicador = document.createElement("div");
+
+  indicador.id = "typing-indicator";
+  indicador.classList.add("typing");
+  indicador.setAttribute("role", "status");
+  indicador.setAttribute("aria-label", "Escribiendo");
+
+  indicador.innerHTML = `
+    <span></span>
+    <span></span>
+    <span></span>
+  `;
+
+  contenedor.appendChild(indicador);
+  contenedor.scrollTop = contenedor.scrollHeight;
+}
+
+function ocultarIndicadorEscritura() {
+  const indicador = document.getElementById("typing-indicator");
+
+  indicador?.remove();
+}
 
 export function inicializarChat(personajeId) {
   const formulario = document.getElementById("chat-form");
@@ -56,7 +83,7 @@ export function inicializarChat(personajeId) {
 
     const mensaje = input.value.trim();
 
-    if (!mensaje || boton.disabled) return;
+    if (!validarMensaje(mensaje) || boton.disabled) return;
 
     errorContainer.hidden = true;
     errorContainer.textContent = "";
@@ -69,36 +96,36 @@ export function inicializarChat(personajeId) {
     input.disabled = true;
     boton.textContent = "Escribiendo...";
 
+    mostrarIndicadorEscritura();
+
     try {
       const historial = obtenerHistorial(personajeId);
 
-      const respuesta = await solicitarRespuesta(
-        personajeId,
-        historial
-      );
+      const respuesta = await solicitarRespuesta(personajeId, historial);
 
       agregarMensaje(personajeId, "model", respuesta);
 
       if (formulario.isConnected) {
         renderizarMensajes(personajeId);
       }
-
     } catch (error) {
-        if (formulario.isConnected) {
-           errorContainer.textContent =
-           error instanceof TypeError
-           ? "No pudimos conectarnos. Intentá nuevamente."
-           : error.message;
+      if (formulario.isConnected) {
+        errorContainer.textContent =
+          error instanceof TypeError
+            ? "No pudimos conectarnos. Intentá nuevamente."
+            : error.message;
 
-    errorContainer.hidden = false;
-  }
-}
+        errorContainer.hidden = false;
+      }
+    } finally {
+      if (formulario.isConnected) {
+        ocultarIndicadorEscritura();
 
-      finally {
-      boton.disabled = false;
-      input.disabled = false;
-      boton.textContent = "Enviar";
-      input.focus();
+        boton.disabled = false;
+        input.disabled = false;
+        boton.textContent = "Enviar";
+        input.focus();
+      }
     }
   });
 }
@@ -107,12 +134,12 @@ export async function solicitarRespuesta(personajeId, mensajes) {
   const respuesta = await fetch("/api/functions", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({
       personajeId,
-      mensajes
-    })
+      mensajes,
+    }),
   });
 
   const data = await respuesta.json();

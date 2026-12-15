@@ -10,7 +10,10 @@ function renderizarInicio() {
     <section class="hero">
 
       <div class="hero-content">
-        <span class="hero-symbol" aria-hidden="true">✳</span>
+
+        <span class="hero-symbol" aria-hidden="true">
+          ✳
+        </span>
 
         <h1>¡Bienvenido a Danville Chat!</h1>
 
@@ -24,15 +27,14 @@ function renderizarInicio() {
         <a class="button" href="/characters">
           Comenzar a chatear
         </a>
+
       </div>
 
       <div class="hero-image">
-        <div class="hero-image">
-  <img
-    src="./assets/hero.png"
-    alt="Phineas y Ferb"
-  >
-</div>
+        <img
+          src="${imagenHero}"
+          alt="Phineas y Ferb"
+        />
       </div>
 
     </section>
