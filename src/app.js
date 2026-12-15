@@ -247,6 +247,11 @@ function renderizarRuta() {
   const ruta = window.location.pathname;
   const vista = rutas[ruta] || renderizarInicio;
 
+  const footer = document.querySelector("footer");
+
+  footer.style.display =
+    ruta === "/characters" || ruta === "/chat" ? "none" : "";
+
   vista();
 }
 
@@ -278,3 +283,28 @@ document.addEventListener("click", (event) => {
 window.addEventListener("popstate", renderizarRuta);
 
 renderizarRuta();
+
+
+const menuToggle = document.querySelector(".menu-toggle");
+const navMenu = document.querySelector("#nav-menu");
+
+function cerrarMenu() {
+  navMenu.classList.remove("open");
+  menuToggle.textContent = "☰";
+  menuToggle.setAttribute("aria-expanded", "false");
+}
+
+menuToggle.addEventListener("click", () => {
+  const abierto = navMenu.classList.toggle("open");
+
+  menuToggle.textContent = abierto ? "✕" : "☰";
+  menuToggle.setAttribute("aria-expanded", String(abierto));
+});
+
+navMenu.addEventListener("click", (event) => {
+  if (event.target.closest("a")) {
+    cerrarMenu();
+  }
+});
+
+window.addEventListener("popstate", cerrarMenu);
