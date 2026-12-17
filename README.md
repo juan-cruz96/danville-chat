@@ -313,9 +313,31 @@ Durante el desarrollo del proyecto se utilizó ChatGPT como herramienta de asist
 | Testing | Asistencia en la implementación y comprensión de tests unitarios. |
 | Documentación | Revisión de requerimientos y elaboración del README. |
 
-Las sugerencias generadas mediante inteligencia artificial fueron revisadas, adaptadas y probadas durante el proceso de desarrollo.
+### Ejemplos de consultas realizadas
 
-El uso de estas herramientas tuvo como objetivo complementar el aprendizaje, comprender las soluciones implementadas y mejorar la calidad del proyecto.
+#### 1. Comprensión de History API
+
+> ¿Podrías explicarme la diferencia entre pushState y replaceState, y cómo se relacionan con el evento popstate? Quiero entender cómo implementar la navegación de una SPA sin recargar la página.
+
+#### 2. Seguridad y variables de entorno
+
+> ¿Por qué no es recomendable realizar una petición a Gemini directamente desde el frontend utilizando mi API key? Explicame cómo una Serverless Function puede actuar como intermediaria y qué ventajas tiene esta arquitectura.
+
+#### 3. Debugging y manejo de estados
+
+> Estoy teniendo un problema al navegar hacia atrás y adelante en el navegador. La ruta cambia correctamente, pero el personaje seleccionado no se corresponde con la conversación anterior. ¿Qué conceptos debería revisar para identificar el origen del problema?
+
+#### 4. Testing y mocking
+
+> ¿Cómo funciona el mocking de Fetch API en Vitest y por qué es conveniente utilizarlo en tests unitarios? ¿Qué casos de éxito y error debería contemplar al testear una función asíncrona?
+
+### Evaluación de las sugerencias
+
+Las respuestas obtenidas fueron analizadas y contrastadas con los contenidos del módulo y el comportamiento de la aplicación.
+
+Las sugerencias se adaptaron a las necesidades del proyecto y su funcionamiento se verificó mediante pruebas manuales y tests unitarios.
+
+La inteligencia artificial también se utilizó como apoyo para la revisión de los requerimientos, la identificación de errores y la elaboración de la documentación.
 
 ## Autor
 
