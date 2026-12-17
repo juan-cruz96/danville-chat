@@ -247,6 +247,14 @@ function renderizarRuta() {
   const ruta = window.location.pathname;
   const vista = rutas[ruta] || renderizarInicio;
 
+  if (ruta === "/chat") {
+    const personajeId = window.history.state?.personajeId;
+
+    personajeSeleccionado = personajes.find(
+      personaje => personaje.id === personajeId
+    ) ?? null;
+  }
+
   const footer = document.querySelector("footer");
 
   footer.style.display =
@@ -256,7 +264,11 @@ function renderizarRuta() {
 }
 
 function navegar(ruta) {
-  window.history.pushState(null, "", ruta);
+  const estado = {
+    personajeId: personajeSeleccionado?.id ?? null
+  };
+
+  window.history.pushState(estado, "", ruta);
   renderizarRuta();
 }
 
